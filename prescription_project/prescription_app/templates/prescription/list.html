@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patients and Prescriptions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+<div class="max-w-6xl mx-auto mt-10">
+
+    <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">🧑‍⚕️ Patients</h1>
+        <a href="/add/" class="bg-green-500 px-4 py-2 rounded">➕ Add Patient</a>
+    </div>
+
+    <div class="grid grid-cols-3 gap-6">
+
+        {% for p in prescriptions %}
+        <a href="/patient/{{ p.id }}/">
+            <div class="bg-gray-800 p-6 rounded-xl shadow hover:scale-105 transition">
+
+                <p class="text-sm text-gray-400">ID: {{ p.id }}</p>
+
+                <h2 class="text-xl font-bold mt-2">{{ p.patient_name }}</h2>
+
+                <p class="mt-2">Age: {{ p.age }}</p>
+                <p>Blood Group: {{ p.blood_group }}</p>
+
+            </div>
+        </a>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

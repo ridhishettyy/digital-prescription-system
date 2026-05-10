@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+<div class="max-w-3xl mx-auto mt-10 bg-gray-800 p-6 rounded-xl">
+
+    <h1 class="text-2xl font-bold mb-4">📄 Prescription Saved</h1>
+
+    <p><strong>Patient:</strong> {{ prescription.patient_name }}</p>
+    <p><strong>Doctor:</strong> {{ prescription.doctor }}</p>
+    <p><strong>Hospital:</strong> {{ prescription.hospital }}</p>
+
+    <p><strong>Medicines:</strong> {{ prescription.medicines }}</p>
+    <p><strong>Duration:</strong> {{ prescription.period }}</p>
+
+    <p><strong>Supplier:</strong> {{ prescription.supplier }}</p>
+    <p><strong>Notes:</strong> {{ prescription.notes }}</p>
+
+    <!-- ⚠️ WARNINGS -->
+    {% if warnings %}
+        <div class="mt-4 space-y-2">
+            {% for w in warnings %}
+                <div class="
+                    p-3 rounded
+                    {% if w.level == 'HIGH' %} bg-red-600
+                    {% elif w.level == 'MEDIUM' %} bg-orange-500
+                    {% else %} bg-yellow-400 text-black
+                    {% endif %}
+                ">
+                    ⚠️ {{ w.pair }} → {{ w.level }} risk
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-green-400 mt-4">No interactions found</p>
+    {% endif %}
+
+    <!-- NAVIGATION -->
+    <div class="mt-6 flex gap-4">
+        <a href="/" class="bg-blue-500 px-4 py-2 rounded">📋 View All</a>
+        <a href="/add/" class="bg-green-500 px-4 py-2 rounded">➕ Add Another</a>
+    </div>
+
+</div>
+
+</body>
+</html>

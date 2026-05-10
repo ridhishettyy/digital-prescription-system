@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Details</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-900 text-white">
+
+<div class="max-w-3xl mx-auto mt-10 bg-gray-800 p-6 rounded-xl">
+
+    <h1 class="text-2xl font-bold mb-4">🧾 Patient Details</h1>
+
+    <p><strong>ID:</strong> {{ p.id }}</p>
+    <p><strong>Name:</strong> {{ p.patient_name }}</p>
+    <p><strong>Age:</strong> {{ p.age }}</p>
+    <p><strong>Blood Group:</strong> {{ p.blood_group }}</p>
+
+    <hr class="my-4">
+
+    <p><strong>Doctor:</strong> {{ p.doctor }}</p>
+    <p><strong>Hospital:</strong> {{ p.hospital }}</p>
+
+    <p><strong>Medicines:</strong> {{ p.medicines }}</p>
+    <!-- ⚠️ INTERACTION WARNINGS -->
+{% if warnings %}
+    <div class="mt-6 space-y-2">
+        <h2 class="text-xl font-semibold text-red-400">⚠️ Drug Interactions</h2>
+
+        {% for w in warnings %}
+            <div class="
+                p-3 rounded
+                {% if w.level == 'HIGH' %} bg-red-600
+                {% elif w.level == 'MEDIUM' %} bg-orange-500
+                {% else %} bg-yellow-400 text-black
+                {% endif %}
+            ">
+                ⚠️ {{ w.pair }} → {{ w.level }} risk
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="text-green-400 mt-4">✅ No interactions found</p>
+{% endif %}
+    <p><strong>Duration:</strong> {{ p.period }}</p>
+
+    <p><strong>Supplier:</strong> {{ p.supplier }}</p>
+    <p><strong>Notes:</strong> {{ p.notes }}</p>
+
+    <a href="/" class="mt-4 inline-block bg-blue-500 px-4 py-2 rounded">
+        ← Back
+    </a>
+
+</div>
+
+</body>
+</html>
